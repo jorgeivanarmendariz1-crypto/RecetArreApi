@@ -4,6 +4,7 @@ namespace RecetArreAPI2.DTOs.Recetas
 {
     public class RecetaDto
     {
+        // Agregamos propiedades de navegacion al DTO porque 
         public int Id { get; set; }
         public string Titulo { get; set; } = default!;
         public string? Descripcion { get; set; }

@@ -29,6 +29,10 @@ namespace RecetArreAPI2.Controllers
         }
 
         [HttpGet("receta/{recetaId:int}")]
+        /*
+         "ActionResult" Indica qué respuesta va a devolver un endpoint.
+            Este metodo basicamente sirve para regresar distintos resultados HTTP
+         */
         public async Task<ActionResult<IEnumerable<ComentarioDto>>> GetComentariosPorReceta(int recetaId)
         {
             var existeReceta = await context.Recetas.AnyAsync(r => r.Id == recetaId);

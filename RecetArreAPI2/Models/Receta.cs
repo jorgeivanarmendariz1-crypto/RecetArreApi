@@ -17,10 +17,10 @@ namespace RecetArreAPI2.Models
         [StringLength(15000)]
         public string Instrucciones { get; set; } = default!;
 
-        [Range(0, 24 * 60)]
+        [Range(0, 24 * 60)] // Estamos haciendo un rango de 1 a 1440 min
         public int TiempoPreparacionMinutos { get; set; }
 
-        [Range(0, 24 * 60)]
+        [Range(0, 24 * 60)] // Estamos  haciendo un rango de 1 a 1440 min
         public int TiempoCoccionMinutos { get; set; }
 
         [Range(1, 100)]
@@ -34,7 +34,10 @@ namespace RecetArreAPI2.Models
         [Required]
         public string AutorId { get; set; } = default!;
 
+        // Propiedades de navegacion, esto es porque una receta solo se va ligar a un autor
         public ApplicationUser Autor { get; set; } = default!;
+
+        // Una receta puede tener muchas categorias por lo tanto es ICollection
         public ICollection<Categoria> Categorias { get; set; } = new List<Categoria>();
         public ICollection<Ingrediente> Ingredientes { get; set; } = new List<Ingrediente>();
         public ICollection<Comentario> Comentarios { get; set; } = new List<Comentario>();

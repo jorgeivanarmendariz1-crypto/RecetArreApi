@@ -4,7 +4,7 @@ namespace RecetArreAPI2.Models
 {
     public class Ingrediente
     {
-        public int Id { get; set; }
+        public int Id { get; set; } 
 
         [Required]
         [StringLength(80, MinimumLength = 2)]

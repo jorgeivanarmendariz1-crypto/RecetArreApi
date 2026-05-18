@@ -40,6 +40,7 @@ namespace RecetArreAPI2.Controllers
             return Ok(mapper.Map<List<RecetaDto>>(recetas));
         }
 
+        // Filtrar por categoria
         [HttpGet("filtrar/categorias")]
         public async Task<ActionResult<IEnumerable<RecetaDto>>> FiltrarPorCategorias([FromQuery] List<int> categoriaIds)
         {

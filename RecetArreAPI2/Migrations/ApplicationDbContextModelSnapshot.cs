@@ -380,6 +380,48 @@ namespace RecetArreAPI2.Migrations
                     b.ToTable("Ingredientes");
                 });
 
+            modelBuilder.Entity("RecetArreAPI2.Models.Rating", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreadoUtc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<int>("Estrellas")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RecetaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SemanaAno")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("UsuarioId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecetaId");
+
+                    b.HasIndex("SemanaAno");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.HasIndex("RecetaId", "UsuarioId", "SemanaAno")
+                        .IsUnique();
+
+                    b.ToTable("Ratings");
+                });
+
             modelBuilder.Entity("RecetArreAPI2.Models.Receta", b =>
                 {
                     b.Property<int>("Id")
@@ -553,6 +595,25 @@ namespace RecetArreAPI2.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("RecetArreAPI2.Models.Rating", b =>
+                {
+                    b.HasOne("RecetArreAPI2.Models.Receta", "Receta")
+                        .WithMany("Ratings")
+                        .HasForeignKey("RecetaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RecetArreAPI2.Models.ApplicationUser", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Receta");
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("RecetArreAPI2.Models.Receta", b =>
                 {
                     b.HasOne("RecetArreAPI2.Models.ApplicationUser", "Autor")
@@ -574,6 +635,8 @@ namespace RecetArreAPI2.Migrations
             modelBuilder.Entity("RecetArreAPI2.Models.Receta", b =>
                 {
                     b.Navigation("Comentarios");
+
+                    b.Navigation("Ratings");
                 });
 #pragma warning restore 612, 618
         }

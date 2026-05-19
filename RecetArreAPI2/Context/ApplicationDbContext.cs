@@ -15,6 +15,7 @@ namespace RecetArreAPI2.Context
         public DbSet<Ingrediente> Ingredientes { get; set; }
         public DbSet<Receta> Recetas { get; set; }
         public DbSet<Comentario> Comentarios { get; set; }
+        public DbSet<Rating> Ratings { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -148,6 +149,38 @@ namespace RecetArreAPI2.Context
                 entity.HasIndex(e => e.RecetaId);
                 entity.HasIndex(e => e.UsuarioId);
                 entity.HasIndex(e => e.CreadoUtc);
+            });
+
+            // Configuración de Rating
+            builder.Entity<Rating>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+
+                entity.Property(e => e.Estrellas).IsRequired();
+
+                entity.Property(e => e.SemanaAno)
+                    .IsRequired()
+                    .HasMaxLength(10);
+
+                entity.Property(e => e.CreadoUtc)
+                    .IsRequired()
+                    .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                entity.HasOne(e => e.Receta)
+                    .WithMany(r => r.Ratings)
+                    .HasForeignKey(e => e.RecetaId)
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                entity.HasOne(e => e.Usuario)
+                    .WithMany()
+                    .HasForeignKey(e => e.UsuarioId)
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                entity.HasIndex(e => new { e.RecetaId, e.UsuarioId, e.SemanaAno }).IsUnique();
+                entity.HasIndex(e => e.SemanaAno);
+                entity.HasIndex(e => e.RecetaId);
             });
         }
     }
